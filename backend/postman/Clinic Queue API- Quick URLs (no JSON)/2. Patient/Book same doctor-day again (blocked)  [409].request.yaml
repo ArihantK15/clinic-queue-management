@@ -1,0 +1,17 @@
+$kind: http-request
+name: Book same doctor/day again (blocked)  [409]
+url: "{{baseUrl}}/appointment/book?token={{patientToken}}&doctor_id={{doctorId}}&appointment_date={{apptDate}}"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  token: "{{patientToken}}"
+  doctor_id: "{{doctorId}}"
+  appointment_date: "{{apptDate}}"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 409', () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 4000

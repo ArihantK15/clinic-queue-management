@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/api/doctors"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Dr. Vikram Shah",
+      "email": "{{newDoctorEmail}}",
+      "password": "{{password}}",
+      "specialization": "Cardiologist"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set('newDoctorEmail', 'newdoc'+Date.now()+'@clinic.com');
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('newDoctorId', pm.response.json().data.id);
+    language: text/javascript
+order: 5000

@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/login?email={{adminEmail}}&password={{adminPassword}}"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  email: "{{adminEmail}}"
+  password: "{{adminPassword}}"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      pm.collectionVariables.set('adminToken', pm.response.json().data.token);
+    language: text/javascript
+order: 4000

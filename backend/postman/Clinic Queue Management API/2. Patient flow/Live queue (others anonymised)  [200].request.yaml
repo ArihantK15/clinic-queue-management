@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/appointments/queue?doctor_id={{doctorId}}&date={{apptDate}}"
+method: GET
+headers:
+  Content-Type: application/json
+queryParams:
+  doctor_id: "{{doctorId}}"
+  date: "{{apptDate}}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{patient2Token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 7000

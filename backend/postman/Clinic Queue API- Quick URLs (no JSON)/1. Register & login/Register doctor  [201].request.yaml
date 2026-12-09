@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/register?name=Dr Asha Rao&email={{doctorEmail}}&password={{password}}&role=doctor&specialization=General Physician"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  name: Dr Asha Rao
+  email: "{{doctorEmail}}"
+  password: "{{password}}"
+  role: doctor
+  specialization: General Physician
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('doctorToken', pm.response.json().data.token);
+      pm.collectionVariables.set('doctorId', pm.response.json().data.user.id);
+    language: text/javascript
+order: 3000

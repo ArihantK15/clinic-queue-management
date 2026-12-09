@@ -1,0 +1,8 @@
+$kind: collection
+name: "Clinic Queue API: Quick URLs (no JSON)"
+description: Every request is just METHOD + URL. Fields go in the query string; the JWT goes in ?token=. Run folders in order.
+variables:
+  baseUrl: http://localhost:4000
+  adminEmail: admin@clinic.com
+  adminPassword: Admin@123
+  password: Password1

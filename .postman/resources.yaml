@@ -1,0 +1,8 @@
+# Use this workspace to collaborate
+workspace:
+  id: 22f67be9-1cb1-4a90-abe2-bf32f5126297
+
+localResources:
+  collections:
+    - ../backend/postman/Clinic Queue Management API
+    - ../backend/postman/Clinic Queue API- Quick URLs (no JSON)

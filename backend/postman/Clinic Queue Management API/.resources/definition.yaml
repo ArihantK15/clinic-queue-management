@@ -1,0 +1,7 @@
+$kind: collection
+description: "Roles: patient, doctor, admin. Run folders in order (1 -> 7); tokens and ids are saved automatically."
+variables:
+  baseUrl: http://localhost:4000
+  adminEmail: admin@clinic.com
+  adminPassword: Admin@123
+  password: Password1

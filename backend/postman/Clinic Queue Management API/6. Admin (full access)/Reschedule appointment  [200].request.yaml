@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/appointments/{{adminApptId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "appointment_date": "{{apptDate2}}",
+      "reason": "Rescheduled"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 11000

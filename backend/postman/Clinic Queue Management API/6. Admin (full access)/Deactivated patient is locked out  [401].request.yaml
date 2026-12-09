@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/me"
+method: GET
+headers:
+  Content-Type: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{patient2Token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 401', () => pm.response.to.have.status(401));
+    language: text/javascript
+order: 9000

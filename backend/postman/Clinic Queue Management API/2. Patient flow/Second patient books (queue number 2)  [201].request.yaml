@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "doctor_id": "{{doctorId}}",
+      "appointment_date": "{{apptDate}}",
+      "reason": "Routine check-up"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{patient2Token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('appointmentId2', pm.response.json().data.id);
+    language: text/javascript
+order: 3000

@@ -1,0 +1,3 @@
+$kind: collection
+description: Register/login for all roles. Admin accounts cannot self-register.
+order: 2000

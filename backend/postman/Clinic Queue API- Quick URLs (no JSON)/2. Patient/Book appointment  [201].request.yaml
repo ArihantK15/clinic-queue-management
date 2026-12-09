@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/appointment/book?token={{patientToken}}&doctor_id={{doctorId}}&appointment_date={{apptDate}}&reason=Fever and body ache"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  token: "{{patientToken}}"
+  doctor_id: "{{doctorId}}"
+  appointment_date: "{{apptDate}}"
+  reason: Fever and body ache
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set('apptDate', new Date(Date.now()+86400000).toISOString().slice(0,10));pm.collectionVariables.set('apptDate2', new Date(Date.now()+2*86400000).toISOString().slice(0,10));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('appointmentId', pm.response.json().data.id);
+    language: text/javascript
+order: 2000

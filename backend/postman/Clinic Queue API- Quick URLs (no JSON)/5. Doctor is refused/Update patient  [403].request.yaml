@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/patient/update/{{patientId}}?token={{doctorToken}}&name=Hacked"
+method: PUT
+headers:
+  Content-Type: application/json
+queryParams:
+  token: "{{doctorToken}}"
+  name: Hacked
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 2000

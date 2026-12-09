@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/appointment/book?token={{adminToken}}&patient_id={{patientId}}&doctor_id={{newDoctorId}}&appointment_date={{apptDate}}&reason=Follow up"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  token: "{{adminToken}}"
+  patient_id: "{{patientId}}"
+  doctor_id: "{{newDoctorId}}"
+  appointment_date: "{{apptDate}}"
+  reason: Follow up
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('adminApptId', pm.response.json().data.id);
+    language: text/javascript
+order: 8000
